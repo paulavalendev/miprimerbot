@@ -19,11 +19,11 @@ class Log(db.Model):
 with app.app_context():
   db.create_all()
 
-  #prueba1 = Log(texto="Mensaje de prueba 1")
-  #prueba2 = Log(texto="Mensaje de prueba 2")
-  #db.session.add(prueba1)
-  #db.session.add(prueba2)
-  #db.session.commit()
+#FUNCION Para ordenar registros por fecha y hora
+
+def ordenar_por_fecha_y_hora(registros):
+  return sorted(registros, key=lambda x: x.fecha_y_hora, reverse=True)
+  
 
 @app.route('/')
 def index():
@@ -42,11 +42,8 @@ def agregar_mensajes_log(texto):
   nuevo_registro = Log(texto=texto)
   db.session.add(nuevo_registro)
   db.session.commit()
-#FUNCION Para ordenar registros por fecha y hora
 
-def ordenar_por_fecha_y_hora(registros):
-  return sorted(registros, key=lambda x: x.fecha_y_hora, reverse=True)
-#agregar_mensajes_log(json.dumps("Test1"))
+agregar_mensajes_log(json.dumps("Test1"))
 
 #TOKEN de verificacion
 TOKEN_PAVCODE = "PAVCODE"
